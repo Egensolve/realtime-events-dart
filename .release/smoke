@@ -1,0 +1,18 @@
+import 'package:egensolve_realtime_events/egensolve_realtime_events.dart';
+import 'package:egensolve_realtime_events/lifecycle.dart';
+import 'package:egensolve_realtime_events/lifecycle_adapters.dart';
+
+void main() {
+  final parsed = ChannelParser.parse('private-v1.tenants.example.accounts.user.42');
+  if (parsed is! AccountChannel || LifecycleState.values.isEmpty) {
+    throw StateError('Installed Realtime Events protocol or lifecycle failed');
+  }
+  final adapterTypes = [
+    WebSocketTransport,
+    HttpAuthCallback,
+    HttpEphemeralPublishCallback,
+  ];
+  if (adapterTypes.toSet().length != 3) {
+    throw StateError('Installed Realtime Events adapters failed');
+  }
+}
